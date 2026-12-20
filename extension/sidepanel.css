@@ -107,7 +107,7 @@ main {
 }
 .board-shell {
   position: relative;
-  width: min(100%, calc(74dvh * 10 / 18));
+  width: min(100%, max(176px, calc((100dvh - 295px) * 10 / 18)));
   justify-self: center;
   padding: 2px;
   border-radius: 12px;

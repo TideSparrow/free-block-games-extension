@@ -1,0 +1,104 @@
+name: Sync to Gitee
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - '*'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-gitee-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure SSH for Gitee
+        env:
+          GITEE_SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$GITEE_SSH_PRIVATE_KEY" > ~/.ssh/gitee_sync_key
+          chmod 600 ~/.ssh/gitee_sync_key
+          ssh-keyscan -t ed25519,rsa gitee.com >> ~/.ssh/known_hosts
+
+      - name: Prepare Chinese default README, rewrite UTM, and push to Gitee
+        env:
+          GIT_SSH_COMMAND: ssh -i ~/.ssh/gitee_sync_key -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ConnectTimeout=30 -o IPQoS=none
+          GITEE_REPO: git@gitee.com:tide-sparrow/free-block-games-extension.git
+        run: |
+          git remote remove gitee 2>/dev/null || true
+          git remote add gitee "$GITEE_REPO"
+
+          if [[ "${GITHUB_REF}" == "refs/heads/main" || "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            git checkout -B gitee-sync
+
+            python3 - <<'PY'
+          import glob, pathlib, re
+
+          # 1) If README.zh-CN.md exists, promote it to default README.md for Gitee
+          zh = pathlib.Path('README.zh-CN.md')
+          en = pathlib.Path('README.md')
+          if zh.exists() and en.exists():
+              en_target = pathlib.Path('README.en.md')
+              en_text = en.read_text(encoding='utf-8')
+              zh_text = zh.read_text(encoding='utf-8')
+
+              # Swap language switcher links across all root README*.md files
+              en_text = en_text.replace('(README.zh-CN.md)', '(README.md)')
+              zh_text = zh_text.replace('(README.md)', '(README.en.md)')
+
+              en_target.write_text(en_text, encoding='utf-8')
+              en.write_text(zh_text, encoding='utf-8')
+              zh.unlink()
+
+              for other in sorted(glob.glob('README*.md')):
+                  if other in ('README.md', 'README.en.md'):
+                      continue
+                  op = pathlib.Path(other)
+                  ot = op.read_text(encoding='utf-8')
+                  ot = ot.replace('(README.md)', '(README.en.md)')
+                  ot = ot.replace('(README.zh-CN.md)', '(README.md)')
+                  op.write_text(ot, encoding='utf-8')
+              print('Promoted README.zh-CN.md to README.md (English saved as README.en.md)')
+
+          # 2) Rewrite UTM parameters in all root README*.md files to gitee
+          pattern = re.compile(
+              r'(utm_(?:source|medium|campaign|content|term))=([^&\s\)\"\'\>#]+)',
+              re.IGNORECASE,
+          )
+
+          def rewrite(match):
+              key, val = match.group(1), match.group(2)
+              new_val = re.sub(r'github', 'gitee', val, flags=re.IGNORECASE)
+              return f'{key}={new_val}'
+
+          for p in sorted(glob.glob('README*.md')):
+              path = pathlib.Path(p)
+              text = path.read_text(encoding='utf-8')
+              updated = pattern.sub(rewrite, text)
+              if updated != text:
+                  path.write_text(updated, encoding='utf-8')
+                  print(f'Rewrote UTM in {p}')
+          PY
+
+            if [[ -n "$(git status --porcelain)" ]]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add -A README*.md
+              git commit -m "chore(gitee): use Chinese default README and Gitee UTM parameters"
+            fi
+
+            git push --progress --force gitee HEAD:refs/heads/main
+          fi
+
+          git push --progress gitee --tags
