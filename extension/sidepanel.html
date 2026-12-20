@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Block Games – Block Drop &amp; Finder</title>
+    <link rel="stylesheet" href="sidepanel.css">
+    <script type="module" src="sidepanel.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a id="brand-link" class="brand" target="_blank" rel="noopener noreferrer">
+        <img src="icons/icon-48.png" width="26" height="26" alt="">
+        <span>Free Block <strong>Games</strong></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="tabs" role="tablist">
+          <button id="tab-play" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-play" data-message="tabPlay"></button>
+          <button id="tab-games" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-games" data-message="tabGames"></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="panel-play" class="panel-play" role="tabpanel" aria-labelledby="tab-play">
+        <div class="arcade-layout">
+          <div class="board-shell">
+            <canvas id="bd-board" aria-label="Block Drop game board"></canvas>
+            <div id="bd-overlay" class="board-overlay" hidden>
+              <p id="bd-overlay-title" class="overlay-title"></p>
+              <button id="bd-overlay-btn" class="btn-primary" type="button"></button>
+              <a id="overlay-more" class="overlay-link" target="_blank" rel="noopener noreferrer">
+                <span data-message="moreOnSite"></span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hud">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label" data-message="score"></span>
+                <strong id="bd-score" class="stat-value">0</strong>
+              </div>
+              <div class="stat-card accent">
+                <span class="stat-label" data-message="best"></span>
+                <strong id="bd-best" class="stat-value">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label" data-message="level"></span>
+                <strong id="bd-level" class="stat-value">1</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label" data-message="lines"></span>
+                <strong id="bd-lines" class="stat-value">0</strong>
+              </div>
+            </div>
+
+            <div class="next-card">
+              <span class="stat-label" data-message="next"></span>
+              <canvas id="bd-next" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="hud-actions">
+              <button id="bd-pause" class="hud-btn" type="button" aria-pressed="false"></button>
+              <button id="bd-restart" class="hud-btn" type="button" data-message="restart"></button>
+            </div>
+            <button id="bd-sound" class="hud-btn sound-btn" type="button" aria-pressed="true" data-message="sound"></button>
+
+            <div class="pad" aria-label="Game controls">
+              <button id="bd-left" class="pad-btn" type="button" aria-label="Left">◀</button>
+              <button id="bd-rotate" class="pad-btn" type="button" aria-label="Rotate">↻</button>
+              <button id="bd-right" class="pad-btn" type="button" aria-label="Right">▶</button>
+              <button id="bd-down" class="pad-btn" type="button" aria-label="Soft drop">▼</button>
+              <button id="bd-drop" class="pad-btn pad-drop" type="button" data-message="drop"></button>
+            </div>
+            <p class="keys-hint" data-message="controlsHint"></p>
+          </aside>
+        </div>
+
+        <section class="more-games" aria-labelledby="featured-heading">
+          <div class="more-games-head">
+            <div>
+              <h2 id="featured-heading" class="more-games-title" data-message="featuredHeading"></h2>
+              <p class="more-games-sub" data-message="featuredSubtitle"></p>
+            </div>
+            <button id="browse-all-btn" class="link-pill" type="button" data-message="browseAll"></button>
+          </div>
+          <div id="featured-grid" class="featured-grid"></div>
+          <a id="play-site-link" class="site-banner" target="_blank" rel="noopener noreferrer">
+            <span data-message="moreOnSite"></span>
+            <span class="site-banner-arrow" aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </section>
+
+      <section id="panel-games" class="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
+        <div class="discover-bar">
+          <label for="search" class="visually-hidden" data-message="searchLabel"></label>
+          <input id="search" type="search" autocomplete="off" spellcheck="false">
+          <button id="random-pick" class="btn-random" type="button" data-message="randomPick"></button>
+        </div>
+
+        <div class="filter-row">
+          <label for="category" class="visually-hidden" data-message="categoryLabel"></label>
+          <select id="category"><option value="" data-message="allCategories"></option></select>
+          <button class="favorites" id="favorites" type="button" aria-pressed="false">
+            <span aria-hidden="true">★</span><span data-message="favorites"></span>
+          </button>
+        </div>
+
+        <div id="spotlight" class="spotlight" hidden>
+          <img id="spotlight-cover" class="spotlight-cover" alt="">
+          <div class="spotlight-copy">
+            <span class="spotlight-badge" data-message="randomBadge"></span>
+            <strong id="spotlight-title" class="spotlight-title"></strong>
+          </div>
+          <a id="spotlight-play" class="btn-primary spotlight-play" target="_blank" rel="noopener noreferrer">
+            <span data-message="play"></span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p class="count" id="count"></p>
+        <p class="empty" id="empty" hidden></p>
+        <ul class="games" id="games"></ul>
+        <button class="more" id="more" type="button" aria-controls="games" hidden data-message="showMore"></button>
+      </section>
+    </main>
+
+    <template id="game-row">
+      <li class="game-row">
+        <a class="game-link" target="_blank" rel="noopener noreferrer">
+          <span class="category-mark" aria-hidden="true"></span>
+          <span class="game-text"><strong class="game-title" dir="auto"></strong><span class="game-category"></span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="star" type="button" aria-pressed="false"><span aria-hidden="true">★</span></button>
+      </li>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "appName": {
+    "message": "Free Block Games – Block Drop & Finder"
+  },
+  "documentLanguage": {
+    "message": "en"
+  },
+  "appDescription": {
+    "message": "Play an offline falling-block mini-game in your browser side panel and discover curated free block puzzle games."
+  },
+  "play": {
+    "message": "View game"
+  },
+  "searchLabel": {
+    "message": "Search games"
+  },
+  "searchHint": {
+    "message": "Search games…"
+  },
+  "categoryLabel": {
+    "message": "Game category"
+  },
+  "allCategories": {
+    "message": "All categories"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "favoriteGame": {
+    "message": "Favorite $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "showMore": {
+    "message": "Show more games"
+  },
+  "oneGame": {
+    "message": "1 game"
+  },
+  "gameCount": {
+    "message": "$COUNT$ games",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySearch": {
+    "message": "No matching games. Try another search or category."
+  },
+  "emptyFavorites": {
+    "message": "Select a star next to a game to save it here."
+  },
+  "cat_block_puzzle": {
+    "message": "Block Puzzle"
+  },
+  "cat_falling_sand": {
+    "message": "Falling & Sand"
+  },
+  "cat_2048_merge": {
+    "message": "2048 & Merge"
+  },
+  "cat_brick_breaker": {
+    "message": "Brick Breaker"
+  },
+  "cat_color_sliding": {
+    "message": "Color & Sliding"
+  },
+  "cat_voxel_craft": {
+    "message": "Voxel & Craft"
+  },
+  "tabPlay": {
+    "message": "Play"
+  },
+  "tabGames": {
+    "message": "Games"
+  },
+  "score": {
+    "message": "Score"
+  },
+  "best": {
+    "message": "Best"
+  },
+  "level": {
+    "message": "Level"
+  },
+  "lines": {
+    "message": "Lines"
+  },
+  "next": {
+    "message": "Next"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "paused": {
+    "message": "Paused"
+  },
+  "restart": {
+    "message": "Restart"
+  },
+  "sound": {
+    "message": "Sound"
+  },
+  "drop": {
+    "message": "Drop"
+  },
+  "gameOver": {
+    "message": "Game Over"
+  },
+  "playAgain": {
+    "message": "Play Again"
+  },
+  "controlsHint": {
+    "message": "Arrows / WASD · Space drop · P pause"
+  },
+  "moreOnSite": {
+    "message": "Play more at FreeBlockGames.com"
+  },
+  "featuredHeading": {
+    "message": "More Free Block Games"
+  },
+  "featuredSubtitle": {
+    "message": "Instant browser games — no download needed"
+  },
+  "browseAll": {
+    "message": "All games"
+  },
+  "visitSite": {
+    "message": "Open website"
+  },
+  "randomPick": {
+    "message": "Random"
+  },
+  "randomBadge": {
+    "message": "Random pick"
+  }
+}

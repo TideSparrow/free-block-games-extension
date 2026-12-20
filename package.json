@@ -1,0 +1,9 @@
+{
+  "name": "free-block-games-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --test",
+    "package": "node scripts/package.mjs"
+  }
+}
